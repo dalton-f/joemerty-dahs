@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://o4p3xgyc1ixj" path="res://assets/textures/spritesheet.png" id="1_712cs"]
 [ext_resource type="Texture2D" uid="uid://blaojgnji8jty" path="res://assets/textures/ground.png" id="1_gwt7w"]
+[ext_resource type="PackedScene" uid="uid://ce66s7pbjj3gc" path="res://src/gameplay/player/player.tscn" id="3_c0tqp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c0tqp"]
 texture = ExtResource("1_712cs")
@@ -46,6 +47,8 @@ sources/0 = SubResource("TileSetAtlasSource_c0tqp")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ck6d0"]
 size = Vector2(3840, 120)
 
+[sub_resource type="GDScript" id="GDScript_c0tqp"]
+
 [node name="Demo" type="Node2D" unique_id=2006116320]
 
 [node name="Level" type="TileMapLayer" parent="." unique_id=1066677397]
@@ -65,3 +68,7 @@ shape = SubResource("RectangleShape2D_ck6d0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1979514811]
 anchor_mode = 0
+script = SubResource("GDScript_c0tqp")
+
+[node name="Player" parent="." unique_id=411804344 instance=ExtResource("3_c0tqp")]
+position = Vector2(48, 913)
