@@ -1,34 +1,42 @@
+class_name Player
 extends CharacterBody2D
 
-const SPEED = 1007.04
+# Speed value comes from 96 * 10.37 where 96 is the standardised width of each tile in game
+# and 10.37 represents how many tiles we expect the player to pass in a second
+const SPEED = 995.52
+
+# Gravity and jump velocity have a relationship defined by h = v^2 / 2g
+# where h = 2.148 * 96 = 206.208 (just over 2 tiles in pixels) meaning it can be rearranged
+# and solved for either velocity or gravity
 const GRAVITY = 9000.0
 const JUMP_VELOCITY = -1926.19
 
-const ROTATION_SPEED = PI * 2.0 # 360 degrees per second
-const ROTATION_STEP = PI / 2.0  # 90 degrees
+# 360 degrees in radians
+const ROTATION_SPEED = PI * 2.0
+# 90 degrees in radians
+const ROTATION_STEP = PI / 2.0
 
 @onready var sprite: Sprite2D = $Sprite2D
-
-# h = v^2 / 2g
-# h = 2.148 * 96 = 206.208 (just over 2 tiles in pixels)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
-
-	# Handle jump with space or mouse (including holding)
-	if (Input.is_action_just_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Rotate while airborne
-	if not is_on_floor():
+		
+		# Rotate while airborne
 		sprite.rotation += ROTATION_SPEED * delta
-
-	# Snap when landing
 	else:
-		sprite.rotation = round(sprite.rotation / ROTATION_STEP) * ROTATION_STEP
+		# Snap when landing
+		var target_rotation = round(sprite.rotation / ROTATION_STEP) * ROTATION_STEP
+		sprite.rotation = lerp_angle(sprite.rotation, target_rotation, 20.0 * delta)
 
+	# Handle jump
+	if (Input.is_action_pressed("jump") and is_on_floor()):
+		jump()
+		
 	velocity.x = SPEED
 	
 	move_and_slide()
+
+func jump(multiplier: float = 1.0) -> void:
+	velocity.y = JUMP_VELOCITY * multiplier
