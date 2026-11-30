@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://4qyft5ds6ofq"]
+
+[ext_resource type="Script" uid="uid://b4plf3goh1dcj" path="res://src/gameplay/dynamic_props/ground/ground.gd" id="1_u8uwd"]
+[ext_resource type="Texture2D" uid="uid://blaojgnji8jty" path="res://assets/textures/ground.png" id="2_2iq85"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ck6d0"]
+size = Vector2(3840, 120)
+
+[node name="Ground" type="StaticBody2D" unique_id=1741051805]
+script = ExtResource("1_u8uwd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=483680327]
+texture = ExtResource("2_2iq85")
+centered = false
+offset = Vector2(0, 960)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1994193257]
+position = Vector2(1920, 1020)
+shape = SubResource("RectangleShape2D_ck6d0")

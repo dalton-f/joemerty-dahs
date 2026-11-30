@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://dyoi3c5scuumo"]
+[gd_scene format=4 uid="uid://dyoi3c5scuumo"]
 
 [ext_resource type="Texture2D" uid="uid://o4p3xgyc1ixj" path="res://assets/textures/spritesheet.png" id="1_712cs"]
-[ext_resource type="Texture2D" uid="uid://blaojgnji8jty" path="res://assets/textures/ground.png" id="1_gwt7w"]
+[ext_resource type="PackedScene" uid="uid://4qyft5ds6ofq" path="res://src/gameplay/dynamic_props/ground/ground.tscn" id="2_c0tqp"]
 [ext_resource type="PackedScene" uid="uid://ce66s7pbjj3gc" path="res://src/gameplay/player/player.tscn" id="3_c0tqp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c0tqp"]
@@ -27,6 +27,7 @@ texture_region_size = Vector2i(96, 96)
 1:3/0 = 0
 2:3/0 = 0
 3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-48, -24, 48, -24, 48, 48, 48, 27, -48, 30)
 4:3/0 = 0
 5:3/0 = 0
 0:4/0 = 0
@@ -44,31 +45,13 @@ tile_size = Vector2i(96, 96)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_c0tqp")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ck6d0"]
-size = Vector2(3840, 120)
-
-[sub_resource type="GDScript" id="GDScript_c0tqp"]
-
 [node name="Demo" type="Node2D" unique_id=2006116320]
 
 [node name="Level" type="TileMapLayer" parent="." unique_id=1066677397]
-tile_map_data = PackedByteArray(0, 0, 6, 0, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 13, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0)
+tile_map_data = PackedByteArray("AAAIAAUAAAAAAAIAAEAJAAUAAAAAAAAAAAAQAAQAAAAAAAIAAGASAAkAAAAAAAIAAAATAAkAAAAAAAAAAAAUAAkAAAAAAAQAAAAVAAkAAAAAAAQAAAAWAAkAAAAAAAQAAAAXAAkAAAAAAAQAAAAYAAkAAAAAAAQAAAAZAAkAAAAAAAQAAAAaAAkAAAAAAAQAAAAbAAkAAAAAAAQAAAAcAAkAAAAAAAQAAAAdAAkAAAAAAAQAAAAeAAkAAAAAAAQAAAAfAAkAAAAAAAQAAAAgAAkAAAAAAAQAAAAoAAkAAAAAAAIAAAApAAkAAAAAAAAAAAAqAAkAAAAAAAAAAAAsAAgAAAAAAAAAAAAtAAgAAAAAAAAAAAAuAAgAAAAAAAAAAAAvAAgAAAAAAAAAAAAHAAkAAAAAAAQAAAAJAAYAAAAAAAQAACAKAAUAAAAAAAAAAAAKAAYAAAAAAAQAACALAAUAAAAAAAIAAHANAAkAAAAAAAIAAAAOAAkAAAAAAAQAAAARAAQAAAAAAAAAAAARAAUAAAAAAAIAADASAAQAAAAAAAIAAFATAAgAAAAAAAAAAAAUAAgAAAAAAAIAAHAXAAcAAAADAAMAAAAXAAgAAAAAAAIAADAbAAYAAAADAAMAAAAbAAcAAAAAAAIAADAcAAYAAAADAAMAAAAcAAcAAAAAAAIAADAfAAUAAAADAAMAAAAfAAYAAAAAAAIAADAgAAUAAAADAAMAAAAgAAYAAAAAAAIAADAhAAkAAAAAAAQAAAAiAAkAAAAAAAQAAAArAAkAAAAAAAAAAAAsAAkAAAAAAAAAAAAwAAcAAAAAAAIAAAAwAAgAAAAAAAAAAAAxAAcAAAAAAAQAAAAxAAgAAAAAAAAAAAAxAAkAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_ck6d0")
 
-[node name="Ground" type="StaticBody2D" parent="." unique_id=1348375678]
-
-[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=2051365110]
-texture = ExtResource("1_gwt7w")
-centered = false
-offset = Vector2(0, 960)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1355965507]
-position = Vector2(1920, 1020)
-shape = SubResource("RectangleShape2D_ck6d0")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1979514811]
-anchor_mode = 0
-script = SubResource("GDScript_c0tqp")
+[node name="Ground" parent="." unique_id=1741051805 instance=ExtResource("2_c0tqp")]
 
 [node name="Player" parent="." unique_id=411804344 instance=ExtResource("3_c0tqp")]
-position = Vector2(48, 913)
+position = Vector2(49, 913)
