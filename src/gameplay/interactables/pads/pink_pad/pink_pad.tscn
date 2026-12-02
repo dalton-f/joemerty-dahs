@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://4vnixkqkcy37"]
+
+[ext_resource type="PackedScene" uid="uid://blpdjgk4xeanw" path="res://src/gameplay/interactables/pads/base_pad.tscn" id="1_u3y2w"]
+
+[node name="BasePad" unique_id=753692901 instance=ExtResource("1_u3y2w")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1691221376]
+region_rect = Rect2(290, 257, 93, 29)

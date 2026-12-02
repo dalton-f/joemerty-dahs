@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://blpdjgk4xeanw"]
+
+[ext_resource type="Script" uid="uid://ritpv3la88ke" path="res://src/gameplay/interactables/pads/pad.gd" id="1_7fqrt"]
+[ext_resource type="Texture2D" uid="uid://o4p3xgyc1ixj" path="res://assets/textures/spritesheet.png" id="2_qbsun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qbsun"]
+size = Vector2(100, 60)
+
+[node name="BasePad" type="Area2D" unique_id=753692901]
+script = ExtResource("1_7fqrt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1691221376]
+texture = ExtResource("2_qbsun")
+offset = Vector2(0, 36)
+region_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=470064329]
+position = Vector2(0, 19)
+shape = SubResource("RectangleShape2D_qbsun")
