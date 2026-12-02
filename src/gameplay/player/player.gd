@@ -18,20 +18,24 @@ const ROTATION_STEP = PI / 2.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+var gravity_direction = 1
+
 func _physics_process(delta: float) -> void:
+	var grounded = is_on_floor() 
+
 	# Add the gravity.
-	if not is_on_floor():
-		velocity.y += GRAVITY * delta
+	if not grounded:
+		velocity.y += (GRAVITY * gravity_direction) * delta
 		
 		# Rotate while airborne
-		sprite.rotation += ROTATION_SPEED * delta
+		sprite.rotation += (ROTATION_SPEED * gravity_direction) * delta
 	else:
 		# Snap when landing
 		var target_rotation = round(sprite.rotation / ROTATION_STEP) * ROTATION_STEP
 		sprite.rotation = lerp_angle(sprite.rotation, target_rotation, 20.0 * delta)
 
 	# Handle jump
-	if (Input.is_action_pressed("jump") and is_on_floor()):
+	if (Input.is_action_pressed("jump") and grounded):
 		jump()
 		
 	velocity.x = SPEED
@@ -39,4 +43,13 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func jump(multiplier: float = 1.0) -> void:
-	velocity.y = JUMP_VELOCITY * multiplier
+	velocity.y = JUMP_VELOCITY * multiplier * gravity_direction
+
+func flip_gravity() -> void:
+	gravity_direction *= -1
+	
+	var opposite_gravity = gravity_direction * -1
+
+	up_direction = Vector2(0, opposite_gravity)
+
+	velocity.y = 0

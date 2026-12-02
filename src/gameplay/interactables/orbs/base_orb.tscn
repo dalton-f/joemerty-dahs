@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://boitmop8sxuxj"]
+
+[ext_resource type="Script" uid="uid://do0lq2nif7wv5" path="res://src/gameplay/interactables/orbs/orb.gd" id="1_dhmvb"]
+[ext_resource type="Texture2D" uid="uid://o4p3xgyc1ixj" path="res://assets/textures/spritesheet.png" id="2_eh1y1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ck6d0"]
+radius = 70.0
+
+[node name="BaseOrb" type="Area2D" unique_id=1089261216]
+script = ExtResource("1_dhmvb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1261947122]
+texture = ExtResource("2_eh1y1")
+region_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=180191526]
+shape = SubResource("CircleShape2D_ck6d0")
